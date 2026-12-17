@@ -1,0 +1,1 @@
+select * from {{ source('raw_db', 'orders') }} where total > 0

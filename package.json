@@ -1,0 +1,41 @@
+{
+  "name": "data-lineage-mapper",
+  "displayName": "Data Lineage Mapper",
+  "description": "Map table-level and S3-level data lineage across your repo from SQL, PySpark, AWS Glue, Redshift COPY/UNLOAD and dbt. Interactive lineage graph, upstream/downstream impact analysis, CodeLens and Mermaid/DOT/JSON export.",
+  "version": "1.0.0",
+  "publisher": "imudaypamu",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": { "color": "#3d2a7a", "theme": "dark" },
+  "repository": { "type": "git", "url": "https://github.com/Imudaypamu/data-lineage-mapper.git" },
+  "bugs": { "url": "https://github.com/Imudaypamu/data-lineage-mapper/issues" },
+  "homepage": "https://github.com/Imudaypamu/data-lineage-mapper#readme",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Visualization", "Data Science", "Other"],
+  "keywords": ["lineage", "data lineage", "impact analysis", "pyspark", "aws glue", "dbt", "sql", "redshift", "data catalog", "mermaid"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:python", "onLanguage:sql"],
+  "contributes": {
+    "commands": [
+      { "command": "lineage.open", "title": "Open Lineage Map", "category": "Data Lineage", "icon": "$(git-merge)" },
+      { "command": "lineage.showFile", "title": "Show Lineage for This File", "category": "Data Lineage", "icon": "$(git-merge)" },
+      { "command": "lineage.showDataset", "title": "Show Dataset Impact", "category": "Data Lineage" },
+      { "command": "lineage.exportMermaid", "title": "Export Lineage as Mermaid", "category": "Data Lineage" }
+    ],
+    "menus": {
+      "editor/title": [{ "command": "lineage.showFile", "when": "resourceLangId == python || resourceLangId == sql", "group": "navigation@10" }],
+      "explorer/context": [{ "command": "lineage.showFile", "when": "resourceExtname =~ /\\.(py|sql|hql|ipynb)$/", "group": "z_lineage@1" }],
+      "commandPalette": [{ "command": "lineage.showDataset", "when": "false" }]
+    },
+    "configuration": {
+      "title": "Data Lineage Mapper",
+      "properties": {
+        "lineage.include": { "type": "string", "default": "**/*.{py,sql,hql,ipynb,scala}", "description": "Files scanned for lineage." },
+        "lineage.exclude": { "type": "string", "default": "", "description": "Extra exclude glob (node_modules, .git, venvs and build folders are always excluded)." },
+        "lineage.maxFiles": { "type": "number", "default": 5000, "description": "Maximum files scanned." },
+        "lineage.codeLens": { "type": "boolean", "default": true, "description": "Show reads/writes CodeLens in SQL and Python files." }
+      }
+    }
+  },
+  "scripts": { "test": "node test/run.js", "package": "npx @vscode/vsce package" }
+}
