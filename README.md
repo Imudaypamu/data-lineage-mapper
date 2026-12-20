@@ -1,5 +1,7 @@
 # 🧬 Data Lineage Mapper
 
+© 2026 Imudaypamu · Source: [github.com/Imudaypamu/data-lineage-mapper](https://github.com/Imudaypamu/data-lineage-mapper)
+
 ![VS Code](https://img.shields.io/badge/VS%20Code-%5E1.85-007ACC?logo=visualstudiocode) ![License](https://img.shields.io/badge/license-MIT-green) ![Dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 
 **"If I change this table, what breaks?"** Data Lineage Mapper reads the SQL, PySpark, AWS Glue and dbt code in your repo, works out which datasets each job reads and writes, and draws the end-to-end lineage, from S3 landing zones through the Glue Catalog to Redshift and dbt models. Click any dataset for instant upstream and downstream impact analysis.
@@ -108,5 +110,5 @@ Workflow: `feature/*` → `develop` → `release` → `main` (tagged `vX.Y.Z`).
 
 ## License
 
-[MIT](LICENSE) © Imudaypamu
+[MIT](LICENSE) · © 2026 Imudaypamu · Source: [github.com/Imudaypamu/data-lineage-mapper](https://github.com/Imudaypamu/data-lineage-mapper)
 <!-- common:end -->
